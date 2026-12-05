@@ -251,6 +251,101 @@ btnNovaReservaEl.addEventListener("click", () => {
   mensagemSucessoEl.hidden = true;
 });
 
+const URL_PLANILHA_CSV =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vToziDSL_dLqu8vaapJUsl9L7v2P8UZ8wpnUzxoevFGCGzn8YX68psgwx_0pU0SVq7bXWGDtchjAG8s/pub?gid=913370471&single=true&output=csv";
+
+function extrairHoraNumero(textoHora) {
+const match = String(textoHora || "").trim().match(/^(\d{1,2})/);
+return match ? Number(match[1]) : null;
+}
+
+function converterDataParaISO(dataTexto) {
+const limpo = String(dataTexto || "").trim();
+
+if (/^\d{4}-\d{2}-\d{2}$/.test(limpo)) {
+  return limpo;
+}
+
+const match = limpo.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+if (match) {
+  const [, dia, mes, ano] = match;
+  return `${ano}-${mes}-${dia}`;
+}
+
+return null;
+}
+
+function parseLinhaCSV(linha) {
+const resultado = [];
+let atual = "";
+let entreAspas = false;
+
+for (let i = 0; i < linha.length; i++) {
+  const char = linha[i];
+  const proximo = linha[i + 1];
+
+  if (char === '"') {
+    if (entreAspas && proximo === '"') {
+      atual += '"';
+      i++;
+    } else {
+      entreAspas = !entreAspas;
+    }
+  } else if (char === "," && !entreAspas) {
+    resultado.push(atual.trim());
+    atual = "";
+  } else {
+    atual += char;
+  }
+}
+
+resultado.push(atual.trim());
+return resultado;
+}
+
+async function carregarReservasDaPlanilha() {
+if (!URL_PLANILHA_CSV || URL_PLANILHA_CSV.includes("COLE_AQUI")) {
+  return;
+}
+
+try {
+  const separador = URL_PLANILHA_CSV.includes("?") ? "&" : "?";
+  const resposta = await fetch(`${URL_PLANILHA_CSV}${separador}t=${Date.now()}`);
+  if (!resposta.ok) {
+    throw new Error(`HTTP ${resposta.status}`);
+  }
+
+  const csvTexto = await resposta.text();
+  const linhas = csvTexto.split(/\r?\n/).filter((l) => l.trim() !== "");
+
+  // 0: Carimbo de data/hora | 1: Nome | 2: Data | 3: Início | 4: Término
+  for (let i = 1; i < linhas.length; i++) {
+    const colunas = parseLinhaCSV(linhas[i]);
+    const dataReserva = converterDataParaISO(colunas[2]);
+    const horaInicio = extrairHoraNumero(colunas[3]);
+    const horaFim = extrairHoraNumero(colunas[4]);
+
+    if (!dataReserva || horaInicio === null || horaFim === null) continue;
+
+    if (!ocupadosPorData[dataReserva]) {
+      ocupadosPorData[dataReserva] = [];
+    }
+
+    for (let h = horaInicio; h < horaFim; h++) {
+      if (!ocupadosPorData[dataReserva].includes(h)) {
+        ocupadosPorData[dataReserva].push(h);
+      }
+    }
+  }
+
+  atualizarStatusAgora();
+  renderizarHorarios(diaSelecionadoISO);
+} catch (erro) {
+  console.error("Erro ao ler planilha:", erro);
+}
+}
+
 atualizarStatusAgora();
 criarBotoesDias(4);
 renderizarHorarios(diaSelecionadoISO);
+carregarReservasDaPlanilha();
