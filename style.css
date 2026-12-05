@@ -1,0 +1,267 @@
+:root {
+    --verde-principal: #52ad59;
+    --verde-escuro: #355837;
+    --verde-fundo-suave: #f4f8f4;
+    --branco: #ffffff;
+    --texto-escuro: #1a241b;
+    --texto-suave: #4a594b;
+    --borda-suave: #d5e2d5;
+    --ocupado-bg: #fdecec;
+    --ocupado-texto: #9e2a2b;
+    --passado-bg: #eef1ee;
+    --passado-texto: #6c756d;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--verde-fundo-suave);
+    color: var(--texto-escuro);
+    line-height: 1.5;
+  }
+
+  .topo {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  
+  .topo h1 {
+    margin: 0 0 0.35rem;
+    font-size: 1.5rem;
+  }
+  
+  .topo p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .card-status,
+  .agenda {
+    background-color: var(--branco);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 1.1rem;
+  }
+  
+  .card-status h2,
+  .agenda h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+  
+  #hora-atual {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .seletor-dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .btn-dia {
+    border: 1.5px solid var(--verde-principal);
+    background-color: var(--branco);
+    color: var(--verde-escuro);
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .btn-dia.ativo {
+    background-color: var(--verde-principal);
+    color: var(--branco);
+  }
+  
+  .grade-horarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.65rem;
+  }
+  
+  .horario-item {
+    border-radius: 10px;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid transparent;
+  }
+  
+  .horario-livre {
+    background-color: #eaf7eb;
+    border-color: var(--verde-principal);
+    color: var(--texto-escuro);
+    cursor: pointer;
+  }
+  
+  .horario-ocupado {
+    background-color: var(--ocupado-bg);
+    color: var(--ocupado-texto);
+  }
+  
+  .horario-passado {
+    background-color: var(--passado-bg);
+    color: var(--passado-texto);
+  }
+  
+  .rodape {
+    text-align: center;
+    padding: 1.25rem 1rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+  }
+
+.horario-selecionado {
+  background-color: var(--verde-principal);
+  border-color: var(--verde-escuro);
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.barra-reserva {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.barra-reserva[hidden] {
+  display: none;
+}
+
+#resumo-selecao {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.btn-confirmar {
+  background-color: var(--verde-escuro);
+  color: var(--branco);
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}.horario-selecionado {
+    background-color: var(--verde-principal);
+    border-color: var(--verde-escuro);
+    color: var(--branco);
+    font-weight: 600;
+  }
+  
+  .form-reserva {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borda-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  
+  .form-reserva[hidden],
+  .mensagem-sucesso[hidden] {
+    display: none;
+  }
+  
+  .form-reserva h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  
+  .resumo-selecao {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--verde-escuro);
+  }
+  
+  .campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  
+  .campo-grupo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+  
+  .campo-grupo input {
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+  
+  .campo-grupo input[readonly] {
+    background-color: var(--passado-bg);
+    color: var(--texto-suave);
+    font-weight: 600;
+    cursor: not-allowed;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .grid-travado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .btn-confirmar {
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .btn-confirmar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  
+  .mensagem-sucesso {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: #eaf7eb;
+    border: 1px solid var(--verde-principal);
+    color: var(--texto-escuro);
+  }
+  
+  .mensagem-sucesso h3 {
+    margin: 0 0 0.4rem;
+    color: var(--verde-escuro);
+  }

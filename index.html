@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva do Campo — Status e Horários</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Campo Arena Verde</h1>
+    <p>Escaneou o QR Code? Veja a disponibilidade na hora e reserve.</p>
+  </header>
+
+  <main class="container">
+    <!-- 1. Situação do campo agora (preenchida ou atualizada pelo JS) -->
+    <section aria-labelledby="titulo-status" class="card-status">
+      <h2 id="titulo-status">Status agora</h2>
+      <p id="texto-status">Verificando disponibilidade do momento...</p>
+      <p id="hora-atual"></p>
+    </section>
+
+    <!-- 2. Escolha do dia e lista/grade de horários -->
+    <section aria-labelledby="titulo-agenda" class="agenda">
+      <h2 id="titulo-agenda">Dias e horários disponíveis</h2>
+
+      <div id="seletor-dias" class="seletor-dias" role="group" aria-label="Escolha o dia">
+        <!-- Os botões de dia podem entrar aqui ou ser criados via JS -->
+      </div>
+
+      <div id="grade-horarios" class="grade-horarios">
+        <!-- O JavaScript vai montar os horários (livres, ocupados ou passados) aqui -->
+      </div>
+
+      <form id="form-reserva" class="form-reserva" hidden>
+        <h3>Finalizar reserva</h3>
+        <p id="resumo-selecao" class="resumo-selecao"></p>
+      
+        <div class="campo-grupo">
+          <label for="input-nome">Seu nome completo *</label>
+          <input
+            type="text"
+            id="input-nome"
+            name="nome"
+            placeholder="Ex.: João Silva"
+            required
+          />
+        </div>
+      
+        <div class="grid-travado">
+          <div class="campo-grupo">
+            <label for="input-data">Data</label>
+            <input type="text" id="input-data" readonly />
+          </div>
+      
+          <div class="campo-grupo">
+            <label for="input-inicio">Início</label>
+            <input type="text" id="input-inicio" readonly />
+          </div>
+      
+          <div class="campo-grupo">
+            <label for="input-fim">Término</label>
+            <input type="text" id="input-fim" readonly />
+          </div>
+        </div>
+      
+        <button type="submit" id="btn-enviar-reserva" class="btn-confirmar">
+          Confirmar reserva
+        </button>
+      </form>
+      
+      <div id="mensagem-sucesso" class="mensagem-sucesso" hidden>
+        <h3>Reserva enviada com sucesso!</h3>
+        <p id="detalhe-sucesso"></p>
+        <button type="button" id="btn-nova-reserva" class="btn-dia">
+          Fazer outra reserva
+        </button>
+      </div>
+      
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Ao escolher um horário livre, você será direcionado ao formulário de reserva.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
